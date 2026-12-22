@@ -8,13 +8,13 @@ import {
 export const TRAINING_STAGES: TrainingStage[] = ['disassembly', 'repair', 'reassembly', 'verify']
 
 export const STAGE_LABELS: Record<TrainingStage, string> = {
-  disassembly: 'Disassemble',
-  repair: 'Repair',
-  reassembly: 'Reassemble',
-  verify: 'Verify',
+  disassembly: 'Take apart',
+  repair: 'Fix',
+  reassembly: 'Put back',
+  verify: 'Check',
 }
 
-export const PHASE_LABELS = ['Diagnose', 'Disassemble', 'Repair', 'Reassemble', 'Verify'] as const
+export const PHASE_LABELS = ['Find the problem', 'Take apart', 'Fix', 'Put back', 'Check'] as const
 
 export interface FlatStep {
   step: TrainingStep

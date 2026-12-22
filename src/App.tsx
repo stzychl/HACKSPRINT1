@@ -1,6 +1,8 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import type { ArStep } from './lib/arWorkflow'
 import { arWorkflowReducer, INITIAL_WORKFLOW } from './lib/arWorkflow'
+import { createArRepairGuide, type ArSceneGuidance } from './lib/arRepairGuide'
+import { inspectImageDataUrl } from './lib/visionInspection'
 import type { DisassemblyVisuals } from './lib/trainingEngine'
 import { EMPTY_DISASSEMBLY_VISUALS } from './lib/trainingEngine'
 import type { ComponentId, JointId, RobotComponent } from './data/components'
@@ -22,6 +24,7 @@ import { RobotTree } from './components/RobotTree'
 import { InspectorPanel } from './components/InspectorPanel'
 import { ArCameraHud } from './components/ArCameraHud'
 import { ArWorkflowPanel } from './components/ArWorkflowPanel'
+import { ArVisionOverlay } from './components/ArVisionOverlay'
 import { TrainingPanel } from './components/TrainingPanel'
 import { CommandBar } from './components/CommandBar'
 import { ActionDock } from './components/ActionDock'
@@ -76,6 +79,24 @@ export default function App() {
   const selectedComponent =
     displayedComponents.find((component) => component.id === selectedId) ??
     displayedComponents[3]
+  const repairGuide = createArRepairGuide(selectedComponent, workflow.issueType)
+  const activeRepairStep = repairGuide.steps[
+    Math.min(workflow.repairStep, repairGuide.steps.length - 1)
+  ]
+  const arGuidance: ArSceneGuidance | null =
+    mode === 'camera' && workflow.step >= 2 && !workflow.fixed
+      ? {
+          active: true,
+          componentId: selectedId,
+          targetDetail:
+            workflow.step === 3 ? activeRepairStep?.targetDetail : repairGuide.faultDetail,
+          direction: workflow.step === 3 ? activeRepairStep?.direction ?? 'inward' : 'inward',
+          label:
+            workflow.step === 3
+              ? activeRepairStep?.title ?? 'Inspect selected joint'
+              : `Inspect ${selectedComponent.treeName}`,
+        }
+      : null
 
   useEffect(() => {
     const video = videoRef.current
@@ -115,6 +136,22 @@ export default function App() {
     if (!ok) showToast('Camera unavailable — using the simulated AR feed')
   }
 
+  const analyzeIssueFrame = async (dataUrl: string) => {
+    dispatch({ type: 'SET_VISION_ANALYZING' })
+    try {
+      const finding = await inspectImageDataUrl(dataUrl)
+      dispatch({ type: 'SET_VISION_RESULT', finding })
+      showToast(
+        finding
+          ? `Vision found a ${finding.confidence}% visual candidate — confirm it before repair`
+          : 'Vision found no strong visual candidate — using the selected joint guide',
+      )
+    } catch {
+      dispatch({ type: 'SET_VISION_ERROR' })
+      showToast('Could not analyse this image — using the selected joint guide')
+    }
+  }
+
   const handleCapture = () => {
     const dataUrl = viewportRef.current?.captureFrame(
       cameraActive ? videoRef.current : null,
@@ -125,11 +162,13 @@ export default function App() {
     }
     dispatch({ type: 'SET_CAPTURED', dataUrl })
     showToast('AR frame captured and attached')
+    void analyzeIssueFrame(dataUrl)
   }
 
   const handleUploadIssue = (dataUrl: string) => {
     dispatch({ type: 'SET_CAPTURED', dataUrl })
     showToast('Issue photo attached')
+    void analyzeIssueFrame(dataUrl)
   }
 
   const handleUploadVerify = (dataUrl: string) => {
@@ -160,11 +199,23 @@ export default function App() {
   }
 
   const handleWorkflowNext = () => {
+    if (workflow.step === 3 && workflow.repairStep < repairGuide.steps.length - 1) {
+      dispatch({ type: 'NEXT_REPAIR_STEP', total: repairGuide.steps.length })
+      return
+    }
     if (workflow.step < 4) {
       dispatch({ type: 'NEXT' })
       return
     }
     if (!workflow.fixed) handleMarkFixed()
+  }
+
+  const handleWorkflowBack = () => {
+    if (workflow.step === 3 && workflow.repairStep > 0) {
+      dispatch({ type: 'PREVIOUS_REPAIR_STEP' })
+      return
+    }
+    dispatch({ type: 'BACK' })
   }
 
   const handleResetWorkflow = () => {
@@ -360,15 +411,17 @@ export default function App() {
     mode === 'camera' ? (
       <ArWorkflowPanel
         component={selectedComponent}
+        guide={repairGuide}
         state={workflow}
         onStepChange={(step: ArStep) => dispatch({ type: 'SET_STEP', step })}
         onIssueTypeChange={(issueType) => dispatch({ type: 'SET_ISSUE_TYPE', issueType })}
+        onRepairStepChange={(step) => dispatch({ type: 'SET_REPAIR_STEP', step })}
         onCapture={handleCapture}
         onUploadIssue={handleUploadIssue}
         onUploadVerify={handleUploadVerify}
         onReset={handleResetWorkflow}
         onNext={handleWorkflowNext}
-        onBack={() => dispatch({ type: 'BACK' })}
+        onBack={handleWorkflowBack}
       />
     ) : mode === 'training' ? (
       <TrainingPanel
@@ -492,6 +545,7 @@ export default function App() {
                 exploded={exploded}
                 simulating={simulating}
                 measureMode={measureMode}
+                arGuidance={arGuidance}
                 jointAngles={jointAngles}
                 onSelect={handleSelect}
                 onMeasure={setMeasurement}
@@ -521,6 +575,14 @@ export default function App() {
                   onToggleCamera={handleToggleCamera}
                   onCapture={handleCapture}
                   onPreset={handlePreset}
+                />
+              )}
+
+              {mode === 'camera' && (
+                <ArVisionOverlay
+                  finding={workflow.visionFinding}
+                  status={workflow.visionStatus}
+                  guidance={arGuidance}
                 />
               )}
 

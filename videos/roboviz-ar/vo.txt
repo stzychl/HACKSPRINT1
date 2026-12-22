@@ -1,0 +1,11 @@
+This robot just stopped. Production is losing money every minute. And the fix is hiding behind a steel wall and five hundred pages of PDF. What if you could see inside it? Now you can.
+
+This is RoboViz AR, a real-scale ABB IRB 2600 with one hundred fifty internal parts mapped from the manual. Gears. Bearings. O-rings. Copper windings. Every joint moves on its true axis. Click any part and the camera flies straight to it, with fastener specs, material, and manual notes. All in a browser tab.
+
+Here's the scenario. The wrist is grinding and leaking oil. Before you touch a wrench, the app makes you prove the root cause.
+
+Now watch the bolts. One pulses amber. Loosen it and it vanishes in 3D. Next one, in cross-pattern order. And behind them: the worn washers, the failed O-ring, the bearing that caused it all. You're not reading a manual. You're doing the repair, one screw at a time.
+
+Then take it into the real world. AR Camera overlays the model on your live feed to verify the repair. Measure gives true distances. And VR View puts you inside the cell at one-to-one scale.
+
+One browser tab. No backend. No downtime guessing. Technicians who learn the machine from the inside out. This is RoboViz AR. Thank you.

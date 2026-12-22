@@ -2,14 +2,17 @@ import { useRef } from 'react'
 import type { RobotComponent } from '../data/components'
 import type { ArStep, ArWorkflowState } from '../lib/arWorkflow'
 import { ISSUE_TYPES } from '../lib/arWorkflow'
+import type { ArRepairGuide } from '../lib/arRepairGuide'
 import { cn } from '../lib/cn'
-import { CameraIcon, CheckIcon } from './icons'
+import { AlertIcon, CameraIcon, CheckIcon, TargetIcon } from './icons'
 
 interface ArWorkflowPanelProps {
   component: RobotComponent
+  guide: ArRepairGuide
   state: ArWorkflowState
   onStepChange: (step: ArStep) => void
   onIssueTypeChange: (issueType: string) => void
+  onRepairStepChange: (step: number) => void
   onCapture: () => void
   onUploadIssue: (dataUrl: string) => void
   onUploadVerify: (dataUrl: string) => void
@@ -28,9 +31,11 @@ function readFile(file: File, onLoad: (dataUrl: string) => void) {
 
 export function ArWorkflowPanel({
   component,
+  guide,
   state,
   onStepChange,
   onIssueTypeChange,
+  onRepairStepChange,
   onCapture,
   onUploadIssue,
   onUploadVerify,
@@ -40,6 +45,8 @@ export function ArWorkflowPanel({
 }: ArWorkflowPanelProps) {
   const issueInputRef = useRef<HTMLInputElement>(null)
   const verifyInputRef = useRef<HTMLInputElement>(null)
+  const activeRepairStep = guide.steps[Math.min(state.repairStep, guide.steps.length - 1)]
+  const isLastRepairStep = state.repairStep >= guide.steps.length - 1
 
   return (
     <div className="pointer-events-auto flex flex-col gap-3.5">
@@ -173,23 +180,89 @@ export function ArWorkflowPanel({
                 No issue frame attached yet. Snap the AR view or upload a photo of the area.
               </div>
             )}
+            <div
+              className={cn(
+                'flex items-start gap-2 rounded-xl border p-2.5 text-body-sm',
+                state.visionStatus === 'ready'
+                  ? 'border-red-300 bg-red-50 text-red-950'
+                  : 'border-obsidian-border bg-[#f7f6f2] text-ink-muted',
+              )}
+            >
+              {state.visionStatus === 'ready' ? (
+                <AlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+              ) : (
+                <TargetIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-accent" />
+              )}
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                  {state.visionStatus === 'analyzing'
+                    ? 'On-device vision scan in progress'
+                    : state.visionStatus === 'ready'
+                      ? `Visual candidate · ${state.visionFinding?.confidence ?? 0}%`
+                      : state.visionStatus === 'no-candidate'
+                        ? 'No strong visual candidate'
+                        : state.visionStatus === 'error'
+                          ? 'Vision scan unavailable'
+                          : 'Awaiting issue image'}
+                </div>
+                <p className="mt-0.5 text-[12px] leading-4">
+                  {state.visionStatus === 'ready'
+                    ? state.visionFinding?.summary
+                    : 'The repair guide anchors to the selected joint when the frame does not yield a reliable candidate.'}
+                </p>
+              </div>
+            </div>
           </div>
         )}
 
         {state.step === 3 && (
-          <div className="flex flex-col gap-2 rounded-2xl border border-obsidian-border bg-[#f7f6f2] p-3">
+          <div className="flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50/50 p-3">
             <div className="flex items-center justify-between font-mono text-mono-sm">
-              <span className="text-status-warn">ANOMALY DETECTED</span>
-              <span className="text-ink-light">{component.id}</span>
+              <span className="inline-flex items-center gap-1 text-red-700">
+                <AlertIcon className="h-3.5 w-3.5" /> AR DISASSEMBLY GUIDE
+              </span>
+              <span className="text-red-800">
+                {state.repairStep + 1}/{guide.steps.length}
+              </span>
             </div>
-            <p className="text-body-sm font-medium text-ink-light">
-              {state.issueType} around {component.treeName} housing.
+
+            <div className="grid grid-cols-4 gap-1">
+              {guide.steps.map((step, index) => (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => onRepairStepChange(index)}
+                  className={cn(
+                    'h-1.5 cursor-pointer rounded-full transition-colors',
+                    index === state.repairStep
+                      ? 'bg-red-600'
+                      : index < state.repairStep
+                        ? 'bg-red-300'
+                        : 'bg-red-100',
+                  )}
+                  aria-label={`Show AR repair step ${index + 1}: ${step.title}`}
+                />
+              ))}
+            </div>
+
+            <div className="rounded-xl border border-red-200 bg-white/80 p-2.5">
+              <div className="flex items-start gap-2">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-600 font-mono text-[11px] text-white">
+                  {state.repairStep + 1}
+                </span>
+                <div>
+                  <h3 className="text-body-sm font-semibold text-red-950">{activeRepairStep.title}</h3>
+                  <p className="mt-1 text-[12px] leading-4 text-red-900/80">
+                    {activeRepairStep.instruction}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-red-700">
+              <TargetIcon className="h-3.5 w-3.5" />
+              Red glow + arrow are active on the 3D arm
             </p>
-            <ol className="list-inside list-decimal space-y-1 text-body-sm text-ink-muted">
-              <li>Lock out cell servo power &amp; engage {component.id} mechanical brake.</li>
-              <li>Clean housing, inspect seal/harness, and torque fasteners to spec.</li>
-              <li>Run 15° jog test to confirm zero backlash or leak.</li>
-            </ol>
           </div>
         )}
 
@@ -241,7 +314,7 @@ export function ArWorkflowPanel({
             state.step === 1 && 'cursor-not-allowed opacity-40',
           )}
         >
-          Back
+          {state.step === 3 && state.repairStep > 0 ? 'Previous Arrow' : 'Back'}
         </button>
         <button
           type="button"
@@ -254,7 +327,7 @@ export function ArWorkflowPanel({
         >
           {state.step === 1 && 'Next: Upload →'}
           {state.step === 2 && 'Next: Diagnose →'}
-          {state.step === 3 && 'Next: Verify →'}
+          {state.step === 3 && (isLastRepairStep ? 'Next: Verify →' : 'Next Arrow →')}
           {state.step === 4 && (state.fixed ? 'Issue Cleared ✓' : 'Mark Fixed ✓')}
         </button>
       </div>

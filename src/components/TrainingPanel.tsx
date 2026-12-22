@@ -33,6 +33,7 @@ import {
 } from '../lib/trainingEngine'
 import type { DisassemblyVisuals, TrainingState } from '../lib/trainingEngine'
 import { cn } from '../lib/cn'
+import { beginnerDifficulty, toBeginnerText } from '../lib/beginnerTraining'
 import {
   AlertIcon,
   BookIcon,
@@ -54,14 +55,14 @@ export interface TrainingPanelProps {
 }
 
 const KIND_LABELS: Record<TrainingStepKind, string> = {
-  prepare: 'Prepare',
-  unscrew: 'Unscrew',
-  remove: 'Remove',
-  inspect: 'Inspect',
+  prepare: 'Get ready',
+  unscrew: 'Loosen',
+  remove: 'Take off',
+  inspect: 'Look closely',
   replace: 'Replace',
-  apply: 'Apply',
-  reassemble: 'Refit',
-  verify: 'Verify',
+  apply: 'Add',
+  reassemble: 'Put back',
+  verify: 'Check',
 }
 
 const KIND_TONES: Record<TrainingStepKind, string> = {
@@ -77,13 +78,13 @@ const KIND_TONES: Record<TrainingStepKind, string> = {
 
 const STAGE_INTROS: Record<TrainingStage, string> = {
   disassembly:
-    'Isolate and support first, then strip in reverse assembly order. Undo one fastener at a time and watch each part light up in the 3D view.',
+    'Make the robot safe first. Then take off one piece at a time and watch it light up in the 3D view.',
   repair:
-    'On the bench: confirm the failure, then replace or restore the parts the fault damaged.',
+    'With the part on the bench, find the damaged piece and replace or clean it.',
   reassembly:
-    'Rebuild in reverse order with new seals and washers. Torque in a cross pattern unless the manual says otherwise.',
+    'Put the parts back in reverse order. Use new seals and washers, then follow the manual for tightening.',
   verify:
-    'Power up in manual reduced speed. Repeat the diagnostic checks to prove the fault is gone, then document.',
+    'Use slow manual mode. Repeat the checks, make sure the problem is gone, then write down what happened.',
 }
 
 function Pill({ children, className }: { children: ReactNode; className?: string }) {
@@ -123,7 +124,7 @@ function LibraryView({
           </h2>
         </div>
         <Pill className="bg-amber-tint text-amber-accent">
-          {view === 'labs' ? `${TRAINING_SCENARIOS.length} labs` : '7 joints'}
+          {view === 'labs' ? `${TRAINING_SCENARIOS.length} lessons` : '7 moving parts'}
         </Pill>
       </div>
 
@@ -138,7 +139,7 @@ function LibraryView({
               : 'text-ink-muted hover:text-ink-light',
           )}
         >
-          Fault Labs ({TRAINING_SCENARIOS.length})
+          Lessons ({TRAINING_SCENARIOS.length})
         </button>
         <button
           type="button"
@@ -150,7 +151,7 @@ function LibraryView({
               : 'text-ink-muted hover:text-ink-light',
           )}
         >
-          Part Guide (7)
+          Parts (7)
         </button>
       </div>
 
@@ -177,18 +178,18 @@ function LibraryView({
           <div className="rounded-2xl border border-obsidian-border bg-[#f7f6f2] p-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[13.5px] font-semibold text-ink-light">
-                {jointRecord.title}
+              {toBeginnerText(jointRecord.title)}
               </span>
               <Pill className="bg-white text-ink-muted">
-                {jointRecord.axis === 'FIXED' ? 'Fixed' : `${jointRecord.axis}-axis`}
+              {jointRecord.axis === 'FIXED' ? 'Does not move' : `Moves around ${jointRecord.axis}`}
               </Pill>
             </div>
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-              {jointRecord.description}
+              {toBeginnerText(jointRecord.description)}
             </p>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#e6e3da] pt-2 font-mono text-[9.5px] text-ink-muted">
               <span>
-                Parent: {jointRecord.parent} · Pivot [{jointRecord.pivot.join(', ')}] m
+                Connected to: {jointRecord.parent} · turn point [{jointRecord.pivot.join(', ')}] m
               </span>
               {matchingLab && (
                 <button
@@ -196,7 +197,7 @@ function LibraryView({
                   onClick={() => onOpen(matchingLab.id)}
                   className="cursor-pointer font-semibold uppercase tracking-[0.08em] text-amber-accent hover:underline"
                 >
-                  Open {jointRecord.id} lab →
+                  Open {jointRecord.id} lesson →
                 </button>
               )}
             </div>
@@ -204,7 +205,7 @@ function LibraryView({
 
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Tap a part to inspect in 3D
+              Tap a part to see it in 3D
             </span>
             <span className="font-mono text-[10px] text-ink-muted">
               {jointRecord.detailedComponents.length} parts
@@ -238,7 +239,7 @@ function LibraryView({
                     {[item.spec, item.material?.replace(/\+/g, ' · ')].filter(Boolean).join(' · ')}
                   </div>
                 )}
-                <p className="text-[11px] leading-snug text-ink-muted">{item.note}</p>
+                <p className="text-[11px] leading-snug text-ink-muted">{toBeginnerText(item.note)}</p>
               </button>
             ))}
           </div>
@@ -246,13 +247,12 @@ function LibraryView({
       ) : (
         <>
           <p className="text-body-sm leading-relaxed text-ink-muted">
-            Learn the robot part by part. Each fault lab starts with a symptom, teaches you to
-            confirm the root cause, then unscrews each bolt in cross order in 3D to expose,
-            repair, rebuild and verify it.
+            Learn one small problem at a time. You will spot the issue, choose what is wrong,
+            take parts off in 3D, fix them, put them back, and check your work.
           </p>
 
           <div className="grid grid-cols-4 gap-1.5">
-            {['Diagnose', 'Strip', 'Repair', 'Verify'].map((label, index) => (
+            {['Spot it', 'Take apart', 'Fix it', 'Check it'].map((label, index) => (
               <div
                 key={label}
                 className="rounded-xl border border-obsidian-border bg-[#f7f6f2] px-1.5 py-2 text-center"
@@ -269,7 +269,7 @@ function LibraryView({
 
           <div className="flex items-center justify-between pt-1">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-              Choose a fault lab
+              Choose a practice lesson
             </span>
             <span className="font-mono text-[10px] text-ink-muted">
               {TRAINING_SCENARIOS.length} labs
@@ -296,14 +296,14 @@ function LibraryView({
                       {scenario.joint === 'BASE' ? 'Base' : scenario.joint}
                     </Pill>
                     <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-ink-muted">
-                      {scenario.difficulty} · {scenario.durationMin} min
+                      {beginnerDifficulty(scenario.difficulty)} · {scenario.durationMin} min
                     </span>
                   </div>
                   <div className="mt-2 text-[13.5px] font-semibold leading-snug text-ink-light">
-                    {scenario.title}
+                    {toBeginnerText(scenario.title)}
                   </div>
                   <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-                    {scenario.subtitle}
+                    {toBeginnerText(scenario.subtitle)}
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
                     <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#efede6]">
@@ -318,7 +318,7 @@ function LibraryView({
                   </div>
                   {started && (
                     <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-muted">
-                      {stepsDone}/{total} steps · {scenario.checks.length} diagnostics
+                      {stepsDone}/{total} steps · {scenario.checks.length} checks
                     </div>
                   )}
                 </button>
@@ -329,9 +329,8 @@ function LibraryView({
       )}
 
       <p className="border-t border-obsidian-border pt-2.5 text-[11px] leading-relaxed text-ink-muted">
-        Training simulation only — nothing is written to the robot controller. Procedures follow
-        ABB manual 3HAC035504; source data marks schematic geometry. Always verify torque values
-        and oil grades in the manual before touching a real robot.
+        Practice only — this does not control a real robot. Before touching a real robot, work
+        with a trained supervisor and follow the safety and tightening instructions in its manual.
       </p>
     </div>
   )
@@ -374,26 +373,26 @@ function DiagnoseStage({
       <div className="rounded-2xl border border-obsidian-border bg-[#f7f6f2] p-3">
         <div className="flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-amber-accent">
           <AlertIcon className="h-3.5 w-3.5" />
-          Fault detected · operator report
+          Reported problem
         </div>
         <ul className="mt-2 flex flex-col gap-1.5">
           {scenario.symptoms.map((symptom) => (
             <li key={symptom} className="flex gap-2 text-[12px] leading-relaxed text-ink-light">
               <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-amber-accent" />
-              <span>{symptom}</span>
+              <span>{toBeginnerText(symptom)}</span>
             </li>
           ))}
         </ul>
         <p className="mt-2.5 border-t border-[#e6e3da] pt-2 text-[11px] leading-relaxed text-ink-muted">
-          Simulation only. On a real cell: isolate and lock out, then support the arm before
-          touching any joint.
+          Practice only. On a real robot, switch off and safety-lock the cell, then support the
+          arm before touching it.
         </p>
       </div>
 
       <div>
         <div className="mb-1.5 flex items-center justify-between">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-            1 · Run diagnostics
+            1 · Do the checks
           </span>
           <span className="font-mono text-[10px] tabular-nums text-ink-muted">
             {checksDone}/{scenario.checks.length}
@@ -423,16 +422,18 @@ function DiagnoseStage({
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="text-[12.5px] font-semibold leading-snug text-ink-light">
-                      {check.label}
+                      {toBeginnerText(check.label)}
                     </div>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-ink-muted">{check.detail}</p>
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-ink-muted">
+                      {toBeginnerText(check.detail)}
+                    </p>
                     {done ? (
                       <div className="mt-2 rounded-xl border border-[#d6e3fb] bg-white px-2.5 py-2">
                         <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-amber-accent">
                           Finding
                         </div>
                         <p className="mt-1 text-[12px] leading-relaxed text-ink-light">
-                          {check.finding}
+                          {toBeginnerText(check.finding)}
                         </p>
                         {check.detailName && (
                           <button
@@ -452,7 +453,7 @@ function DiagnoseStage({
                         className="btn-creative mt-2 inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-medium text-ink-light hover:text-amber-accent"
                       >
                         <SearchIcon className="h-3 w-3" />
-                        Run check
+                        Do this check
                       </button>
                     )}
                   </div>
@@ -466,7 +467,7 @@ function DiagnoseStage({
       <div>
         <div className="mb-1.5 flex items-center justify-between">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-            2 · Identify the root cause
+            2 · Choose what is wrong
           </span>
           {!unlocked && (
             <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-ink-muted">
@@ -477,24 +478,24 @@ function DiagnoseStage({
 
         {!unlocked ? (
           <div className="rounded-2xl border border-dashed border-obsidian-border bg-[#faf9f6] p-3 text-[12px] leading-relaxed text-ink-muted">
-            Run all {scenario.checks.length} checks above. The evidence will unlock the diagnosis
-            choices.
+            Do all {scenario.checks.length} checks above. Then you can choose what you think is
+            wrong.
           </div>
         ) : state.diagnosis && correctCandidate ? (
           <div className="flex flex-col gap-2.5">
             <div className="rounded-2xl border border-[#cfe3d2] bg-[#f5faf5] p-3">
               <div className="flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-status-ok">
                 <CheckIcon className="h-3.5 w-3.5" />
-                Root cause confirmed
+                You found the problem
               </div>
               <div className="mt-1.5 text-[12.5px] font-semibold leading-snug text-ink-light">
-                {correctCandidate.label}
+                {toBeginnerText(correctCandidate.label)}
               </div>
               <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-                {correctCandidate.feedback}
+                {toBeginnerText(correctCandidate.feedback)}
               </p>
               <p className="mt-2 border-t border-[#cfe3d2] pt-2 text-[12px] leading-relaxed text-ink-light">
-                {scenario.rootCause}
+                {toBeginnerText(scenario.rootCause)}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span className="break-all rounded-full bg-white px-2 py-0.5 font-mono text-[9px] text-ink-muted">
@@ -515,7 +516,7 @@ function DiagnoseStage({
               onClick={onBegin}
               className="btn-creative btn-creative-active w-full cursor-pointer px-3 py-2.5 text-[12.5px] font-semibold"
             >
-              Begin disassembly →
+              Start taking it apart →
             </button>
           </div>
         ) : (
@@ -536,11 +537,11 @@ function DiagnoseStage({
                         : 'cursor-pointer border-obsidian-border bg-white text-ink-light hover:border-[#bcd0fe] hover:bg-[#f8fbff]',
                     )}
                   >
-                    {candidate.label}
+                    {toBeginnerText(candidate.label)}
                   </button>
                   {wrong && (
                     <p className="mt-1.5 rounded-lg bg-[#fdf6f1] px-2.5 py-2 text-[11.5px] leading-relaxed text-[#8a4a17]">
-                      {candidate.feedback}
+                      {toBeginnerText(candidate.feedback)}
                     </p>
                   )}
                 </div>
@@ -579,7 +580,7 @@ function StepCard({
   const pickedWrong = Boolean(quiz) && chosen !== undefined && chosen !== quiz?.answer
   const required = Math.max(1, step.count ?? 1)
   const isLastAction = state.fastenerProgress + 1 >= required
-  const actionLabel = step.actionLabel ?? 'Complete step'
+  const actionLabel = toBeginnerText(step.actionLabel ?? 'Finish this step')
   const buttonText =
     step.count && step.count > 1
       ? `${actionLabel} · ${state.fastenerProgress + 1} of ${step.count}${isLastAction ? ' →' : ''}`
@@ -597,7 +598,7 @@ function StepCard({
           Step {indexInStage + 1}
         </span>
         {step.basis === 'schematic' && (
-          <Pill className="bg-[#f1efe8] text-ink-muted">schematic</Pill>
+          <Pill className="bg-[#f1efe8] text-ink-muted">practice model</Pill>
         )}
         {step.count && step.count > 1 && (
           <Pill className="ml-auto bg-[#fff1de] text-[#9a5b0b]">
@@ -617,32 +618,36 @@ function StepCard({
       </div>
 
       <h3 className="mt-2 text-[14px] font-semibold leading-snug tracking-[-0.01em] text-ink-light">
-        {step.title}
+        {toBeginnerText(step.title)}
       </h3>
-      <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-light">{step.instruction}</p>
+      <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-light">
+        {toBeginnerText(step.instruction)}
+      </p>
 
       {(step.tool || step.spec || step.torque || step.basis === 'schematic') && (
         <dl className="mt-2.5 flex flex-col gap-1.5 rounded-xl bg-[#f7f6f2] p-2.5">
-          {step.tool && <MetaRow label="Tool" value={step.tool} />}
+          {step.tool && <MetaRow label="You need" value={toBeginnerText(step.tool)} />}
           {step.spec && <MetaRow label="Spec" value={step.spec} />}
-          {step.torque && <MetaRow label="Torque" value={step.torque} />}
+          {step.torque && <MetaRow label="Tighten" value={toBeginnerText(step.torque)} />}
           {step.basis === 'schematic' && (
-            <MetaRow label="Note" value="Representative geometry or placement (schematic)" />
+            <MetaRow label="Note" value="This part is shown for practice and may differ on a real robot." />
           )}
         </dl>
       )}
 
       <div className="mt-2.5 rounded-xl border-l-2 border-amber-accent bg-[#f4f8ff] px-3 py-2.5">
         <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-amber-accent">
-          Why it matters
+          Why this helps
         </div>
-        <p className="mt-1 text-[12px] leading-relaxed text-ink-light">{step.why}</p>
+        <p className="mt-1 text-[12px] leading-relaxed text-ink-light">
+          {toBeginnerText(step.why)}
+        </p>
       </div>
 
       {step.warning && (
         <div className="mt-2 flex gap-2 rounded-xl border border-[#f2ddc9] bg-[#fdf7f1] px-3 py-2.5 text-[11.5px] leading-relaxed text-[#8a4a17]">
           <AlertIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          <span>{step.warning}</span>
+          <span>{toBeginnerText(step.warning)}</span>
         </div>
       )}
 
@@ -665,7 +670,7 @@ function StepCard({
             )}
           </div>
           <p className="mt-1.5 text-[12.5px] font-medium leading-snug text-ink-light">
-            {quiz.prompt}
+            {toBeginnerText(quiz.prompt)}
           </p>
           <div className="mt-2 flex flex-col gap-1.5">
             {quiz.options.map((option, optionIndex) => {
@@ -703,7 +708,7 @@ function StepCard({
                       String.fromCharCode(65 + optionIndex)
                     )}
                   </span>
-                  <span>{option}</span>
+                  <span>{toBeginnerText(option)}</span>
                 </button>
               )
             })}
@@ -715,7 +720,7 @@ function StepCard({
           )}
           {solved && (
             <p className="mt-2 border-t border-[#cfe3d2] pt-2 text-[11.5px] leading-relaxed text-ink-light">
-              {quiz.explanation}
+              {toBeginnerText(quiz.explanation)}
             </p>
           )}
         </div>
@@ -767,14 +772,16 @@ function StepRecap({ step }: { step: TrainingStep }) {
         <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-status-ok/15 text-status-ok">
           <CheckIcon className="h-2.5 w-2.5" />
         </span>
-        <span className="min-w-0 flex-1 truncate">{step.title}</span>
+        <span className="min-w-0 flex-1 truncate">{toBeginnerText(step.title)}</span>
         <ChevronDownIcon className="h-3 w-3 shrink-0 transition-transform group-open:rotate-180" />
       </summary>
       <div className="mt-2 flex flex-col gap-1.5 border-t border-obsidian-border pt-2">
-        <p className="text-[12px] leading-relaxed text-ink-muted">{step.instruction}</p>
+        <p className="text-[12px] leading-relaxed text-ink-muted">
+          {toBeginnerText(step.instruction)}
+        </p>
         <p className="text-[11.5px] leading-relaxed text-ink-muted">
           <span className="font-semibold text-ink-light">Why: </span>
-          {step.why}
+          {toBeginnerText(step.why)}
         </p>
       </div>
     </details>
@@ -845,7 +852,7 @@ function ScenarioView({
 
   useEffect(() => {
     if (finished && !finishedRef.current) {
-      onNotify('Lab complete — fault found, repaired and verified')
+      onNotify('Lesson complete — problem found, fixed and checked')
     }
     finishedRef.current = finished
   }, [finished, onNotify])
@@ -862,7 +869,7 @@ function ScenarioView({
     setReopenKey((key) => key + 1)
     onResetJoints()
     onExplodeChange(false)
-    onNotify('Fault lab reset — back to the operator report')
+    onNotify('Lesson reset — back to the problem report')
   }
 
   const handleRunCheck = (check: DiagnosticCheck) => {
@@ -874,8 +881,8 @@ function ScenarioView({
     ).length
     onNotify(
       remaining === 0
-        ? 'All diagnostics complete — identify the root cause'
-        : `Check complete · ${remaining} diagnostic${remaining === 1 ? '' : 's'} left`,
+        ? 'All checks complete — choose what is wrong'
+        : `Check complete · ${remaining} check${remaining === 1 ? '' : 's'} left`,
     )
   }
 
@@ -884,7 +891,7 @@ function ScenarioView({
     dispatch({ type: 'CHOOSE_DIAGNOSIS', candidateId: candidate.id })
     onNotify(
       candidate.correct
-        ? 'Root cause confirmed — begin disassembly when ready'
+        ? 'Correct — start taking it apart when ready'
         : 'Not that one — read the finding and try again',
     )
   }
@@ -892,7 +899,7 @@ function ScenarioView({
   const handleBegin = () => {
     onResetJoints()
     dispatch({ type: 'BEGIN_DISASSEMBLY' })
-    onNotify('Disassembly started — follow each step in the 3D view')
+    onNotify('Take-apart steps started — follow each step in the 3D view')
   }
 
   const handleAnswerQuiz = (optionIndex: number) => {
@@ -906,7 +913,7 @@ function ScenarioView({
     const required = Math.max(1, current.step.count ?? 1)
     const completes = state.fastenerProgress + 1 >= required
     dispatch({ type: 'STEP_ACTION' })
-    if (completes) onNotify(`Step complete · ${current.step.title}`)
+    if (completes) onNotify(`Step complete · ${toBeginnerText(current.step.title)}`)
   }
 
   const currentIndex = TRAINING_STAGES.findIndex((stage) => stage === current?.stage)
@@ -931,7 +938,7 @@ function ScenarioView({
           onClick={handleBack}
           className="cursor-pointer rounded-full border border-obsidian-border bg-white px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted transition-colors hover:border-[#bcd0fe] hover:text-amber-accent"
         >
-          ← All fault labs
+          ← All lessons
         </button>
         <div className="flex items-center gap-1.5">
           <Pill className="bg-amber-tint text-amber-accent">{scenario.faultCode}</Pill>
@@ -952,16 +959,18 @@ function ScenarioView({
           <Pill className="bg-[#171717] text-white">
             {scenario.joint === 'BASE' ? 'Base' : scenario.joint}
           </Pill>
-          <span>{scenario.difficulty}</span>
+          <span>{beginnerDifficulty(scenario.difficulty)}</span>
           <span>·</span>
           <span>{scenario.durationMin} min</span>
           <span>·</span>
           <span>+{total} steps</span>
         </div>
         <h2 className="mt-1.5 text-[17px] font-semibold leading-snug tracking-[-0.02em] text-ink-light">
-          {scenario.title}
+          {toBeginnerText(scenario.title)}
         </h2>
-        <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">{scenario.subtitle}</p>
+        <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+          {toBeginnerText(scenario.subtitle)}
+        </p>
       </div>
 
       <div>
@@ -984,7 +993,7 @@ function ScenarioView({
         <div className="mt-1.5 flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-muted">
           <span>
             {finished
-              ? 'Fault lab complete'
+              ? 'Lesson complete'
               : `Stage ${phaseIndex + 1} of 5 · ${PHASE_LABELS[phaseIndex]}`}
           </span>
           <span className="tabular-nums">
@@ -1011,22 +1020,22 @@ function ScenarioView({
               <CheckIcon className="h-5 w-5" />
             </div>
             <div className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-status-ok">
-              Fault lab complete
+              Lesson complete
             </div>
             <div className="mt-1 text-[15px] font-semibold leading-snug text-ink-light">
-              {scenario.title}
+              {toBeginnerText(scenario.title)}
             </div>
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-              {total} steps · fault found, repaired and verified.
+              {total} steps · problem found, fixed and checked.
             </p>
           </div>
 
           <div className="rounded-2xl border border-obsidian-border bg-[#f7f6f2] p-3">
             <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Root cause
+              What was wrong
             </div>
             <p className="mt-1 text-[12.5px] leading-relaxed text-ink-light">
-              {scenario.rootCause}
+              {toBeginnerText(scenario.rootCause)}
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <span className="break-all rounded-full bg-white px-2 py-0.5 font-mono text-[9px] text-ink-muted">
@@ -1044,13 +1053,13 @@ function ScenarioView({
 
           <div>
             <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Key takeaways
+              Remember this
             </div>
             <ul className="mt-1.5 flex flex-col gap-1.5">
               {scenario.takeaways.map((takeaway) => (
                 <li key={takeaway} className="flex gap-2 text-[12px] leading-relaxed text-ink-muted">
                   <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-amber-accent" />
-                  <span>{takeaway}</span>
+                  <span>{toBeginnerText(takeaway)}</span>
                 </li>
               ))}
             </ul>
@@ -1071,7 +1080,7 @@ function ScenarioView({
               className="btn-creative flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-2.5 text-[12px] font-medium text-ink-light"
             >
               <ResetIcon className="h-3.5 w-3.5" />
-              Retake lab
+              Try again
             </button>
             <button
               type="button"
@@ -1082,7 +1091,7 @@ function ScenarioView({
               }}
               className="btn-creative btn-creative-active flex flex-1 cursor-pointer items-center justify-center px-3 py-2.5 text-[12px] font-semibold"
             >
-              Next lab →
+              Next lesson →
             </button>
           </div>
         </div>
@@ -1162,7 +1171,7 @@ function ScenarioView({
                       {item.indexInStage + 1}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[12px] text-ink-muted">
-                      {item.step.title}
+                      {toBeginnerText(item.step.title)}
                     </span>
                   </div>
                 )
@@ -1173,8 +1182,8 @@ function ScenarioView({
       )}
 
       <p className="border-t border-obsidian-border pt-2.5 text-[11px] leading-relaxed text-ink-muted">
-        Training simulation — no commands are sent to the robot controller. Always confirm torque
-        values and oil grades in ABB manual 3HAC035504.
+        Practice only — no commands are sent to a real robot. On a real robot, work with a trained
+        supervisor and follow the safety, oil and tightening instructions in its manual.
       </p>
     </div>
   )

@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import type { ComponentId, JointId } from '../data/components'
 import type { DisassemblyVisuals } from '../lib/trainingEngine'
 import type { CameraPreset } from '../types'
+import type { ArSceneGuidance } from '../lib/arRepairGuide'
 import { RobotScene } from '../lib/robotScene'
 
 export interface RobotCanvasHandle {
@@ -21,6 +22,7 @@ interface RobotCanvasProps {
   exploded: boolean
   simulating: boolean
   measureMode: boolean
+  arGuidance: ArSceneGuidance | null
   jointAngles: Record<JointId, number>
   onSelect: (id: ComponentId, detailName?: string) => void
   onMeasure: (distance: number | null) => void
@@ -37,6 +39,7 @@ export const RobotCanvas = forwardRef<RobotCanvasHandle, RobotCanvasProps>(
       exploded,
       simulating,
       measureMode,
+      arGuidance,
       jointAngles,
       onSelect,
       onMeasure,
@@ -110,6 +113,10 @@ export const RobotCanvas = forwardRef<RobotCanvasHandle, RobotCanvasProps>(
     useEffect(() => {
       sceneRef.current?.setMeasureMode(measureMode)
     }, [measureMode])
+
+    useEffect(() => {
+      sceneRef.current?.setArGuidance(arGuidance)
+    }, [arGuidance])
 
     useEffect(() => {
       const scene = sceneRef.current

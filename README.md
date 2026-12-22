@@ -64,6 +64,12 @@ Unknown input produces a toast instead of failing silently.
 3. **Fix** — diagnosis and repair checklist.
 4. **Verify** — optional post-fix photo, then **Mark Fixed**. This writes `NOMINAL` status and a new inspection/due date back into the component record and resets the flow.
 
+### Visual fault guidance
+
+After an AR frame is captured or an issue photo is uploaded, the browser runs a small on-device visual-anomaly scan. A red bounded candidate is drawn over the image when it finds a high-contrast/warm-colour region; this is an inspection aid and always requires technician confirmation.
+
+On the **Fix** step, the selected robot joint receives a pulsing red glow plus a camera-facing 3D arrow. **Next Arrow** advances through lockout, fastener release, cover removal, and service steps. Where the model has detailed metadata, the arrow targets the actual modeled part—for example J5 wrist mount bolts, mount ring, and wrist O-ring.
+
 **Use Device Cam** requests the webcam through `getUserMedia`. Browsers only allow this on `localhost` or HTTPS; if permission is denied the app falls back to the simulated AR feed with an explanatory toast.
 
 Captured frames and uploads stay in memory as data URLs — nothing leaves the browser.

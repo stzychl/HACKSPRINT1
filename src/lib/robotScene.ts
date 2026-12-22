@@ -7,6 +7,7 @@ import { COMPONENT_DETAIL_BY_NAME, ROBOT_META } from '../data/components'
 import type { DisassemblyVisuals } from './trainingEngine'
 import { EMPTY_DISASSEMBLY_VISUALS } from './trainingEngine'
 import type { CameraPreset } from '../types'
+import type { ArSceneGuidance, GuidanceDirection } from './arRepairGuide'
 
 interface MaterialSnapshot {
   material: THREE.MeshStandardMaterial
@@ -172,6 +173,10 @@ export class RobotScene {
   private robotRoot: THREE.Group
   private measureGroup: THREE.Group
   private axisGizmo: THREE.Group
+  private arGuidanceGroup: THREE.Group
+  private arGuidanceHalo!: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>
+  private arGuidanceRing!: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>
+  private arGuidanceArrow!: THREE.ArrowHelper
 
   private partMeta = new Map<THREE.Mesh, PartMeta>()
   private partGroups = new Map<ComponentId, THREE.Mesh[]>()
@@ -188,6 +193,8 @@ export class RobotScene {
   private selectedDetail: string | null = null
   private disassembly: DisassemblyVisuals = EMPTY_DISASSEMBLY_VISUALS
   private activeBoltMaterials: THREE.MeshStandardMaterial[] = []
+  private activeFaultMaterials: THREE.MeshStandardMaterial[] = []
+  private arGuidance: ArSceneGuidance | null = null
   private xrayMode = true
   private vrWalkMode = false
   private xrSession: XRSession | null = null
@@ -228,7 +235,14 @@ export class RobotScene {
     this.measureGroup = new THREE.Group()
     this.axisGizmo = this.createAxisGizmo()
     this.axisGizmo.visible = false
-    this.scene.add(this.xrRig, this.robotRoot, this.measureGroup, this.axisGizmo)
+    this.arGuidanceGroup = this.createArGuidance()
+    this.scene.add(
+      this.xrRig,
+      this.robotRoot,
+      this.measureGroup,
+      this.axisGizmo,
+      this.arGuidanceGroup,
+    )
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -286,6 +300,44 @@ export class RobotScene {
     )
     shaft.rotation.x = Math.PI / 2
     group.add(ring, shaft)
+    return group
+  }
+
+  private createArGuidance(): THREE.Group {
+    const group = new THREE.Group()
+    group.visible = false
+    group.renderOrder = 30
+
+    const haloMaterial = new THREE.MeshBasicMaterial({
+      color: '#ef4444',
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+      depthTest: false,
+    })
+    this.arGuidanceHalo = new THREE.Mesh(new THREE.SphereGeometry(0.86, 24, 16), haloMaterial)
+    this.arGuidanceHalo.renderOrder = 30
+
+    const ringMaterial = new THREE.MeshBasicMaterial({
+      color: '#fecaca',
+      transparent: true,
+      opacity: 0.96,
+      depthWrite: false,
+      depthTest: false,
+    })
+    this.arGuidanceRing = new THREE.Mesh(new THREE.TorusGeometry(1, 0.055, 10, 48), ringMaterial)
+    this.arGuidanceRing.renderOrder = 31
+
+    this.arGuidanceArrow = new THREE.ArrowHelper(
+      new THREE.Vector3(1, 0, 0),
+      new THREE.Vector3(0, 0, 0),
+      1.45,
+      0xfca5a5,
+      0.36,
+      0.2,
+    )
+    this.arGuidanceArrow.renderOrder = 32
+    group.add(this.arGuidanceHalo, this.arGuidanceRing, this.arGuidanceArrow)
     return group
   }
 
@@ -687,6 +739,47 @@ export class RobotScene {
     this.axisGizmo.quaternion.copy(worldQuat).multiply(alignQuat)
   }
 
+  private directionVector(direction: GuidanceDirection) {
+    if (direction === 'outward') return new THREE.Vector3(1, 0, 0)
+    if (direction === 'upward') return new THREE.Vector3(0, 1, 0)
+    if (direction === 'inward') return new THREE.Vector3(-1, 0, 0)
+    return new THREE.Vector3(0.65, 0.75, 0)
+  }
+
+  private updateArGuidance() {
+    const guidance = this.arGuidance
+    if (!guidance || !guidance.active) {
+      this.arGuidanceGroup.visible = false
+      return
+    }
+
+    const targetMeshes =
+      (guidance.targetDetail ? this.detailGroups.get(guidance.targetDetail) : undefined) ??
+      this.partGroups.get(guidance.componentId)
+    if (!targetMeshes || targetMeshes.length === 0) {
+      this.arGuidanceGroup.visible = false
+      return
+    }
+
+    this.robotRoot.updateMatrixWorld(true)
+    const box = new THREE.Box3()
+    for (const mesh of targetMeshes) {
+      if (mesh.visible) box.expandByObject(mesh)
+    }
+    if (box.isEmpty()) {
+      this.arGuidanceGroup.visible = false
+      return
+    }
+    const sphere = box.getBoundingSphere(new THREE.Sphere())
+    const radius = THREE.MathUtils.clamp(sphere.radius, 0.07, 0.44)
+    this.arGuidanceGroup.visible = true
+    this.arGuidanceGroup.position.copy(sphere.center)
+    // Keep the ring and arrow legible as a camera-facing AR callout.
+    this.arGuidanceGroup.quaternion.copy(this.camera.quaternion)
+    this.arGuidanceGroup.scale.setScalar(radius)
+    this.arGuidanceArrow.setDirection(this.directionVector(guidance.direction).normalize())
+  }
+
   private renderFrame = () => {
     if (this.disposed) return
 
@@ -731,6 +824,7 @@ export class RobotScene {
 
     this.updateCameraPosition()
     this.updateAxisGizmo()
+    this.updateArGuidance()
 
     if (this.activeBoltMaterials.length > 0) {
       const pulse = 0.72 + Math.sin(performance.now() * 0.008) * 0.35
@@ -739,12 +833,28 @@ export class RobotScene {
       }
     }
 
+    if (this.activeFaultMaterials.length > 0) {
+      const pulse = 0.68 + Math.sin(performance.now() * 0.007) * 0.32
+      for (const mat of this.activeFaultMaterials) {
+        mat.emissiveIntensity = pulse
+      }
+    }
+
+    if (this.arGuidanceGroup.visible) {
+      const pulse = 0.78 + Math.sin(performance.now() * 0.006) * 0.22
+      this.arGuidanceHalo.material.opacity = 0.1 + pulse * 0.12
+      this.arGuidanceRing.material.opacity = 0.62 + pulse * 0.3
+      this.arGuidanceRing.scale.setScalar(0.92 + pulse * 0.12)
+      this.arGuidanceRing.rotation.z += 0.018
+    }
+
     this.renderer.render(this.scene, this.camera)
   }
 
   private applyAppearance() {
     const removed = new Set(this.disassembly.removedDetails)
     this.activeBoltMaterials = []
+    this.activeFaultMaterials = []
 
     for (const mesh of this.allParts) {
       const meta = this.partMeta.get(mesh)
@@ -766,6 +876,11 @@ export class RobotScene {
       const isSelectedJoint = meta.partId === this.selectedId
       const isSelectedDetail =
         this.selectedDetail !== null && meta.detailName === this.selectedDetail
+      const isFaultTarget =
+        this.arGuidance?.active &&
+        (this.arGuidance.targetDetail
+          ? meta.detailName === this.arGuidance.targetDetail
+          : meta.partId === this.arGuidance.componentId)
 
       for (const snap of meta.materials) {
         const mat = snap.material
@@ -797,6 +912,11 @@ export class RobotScene {
           mat.emissive.setHex(0xd97706)
           mat.emissiveIntensity = 0.95
           this.activeBoltMaterials.push(mat)
+        } else if (isFaultTarget) {
+          mat.color.setHex(0xf87171)
+          mat.emissive.setHex(0xdc2626)
+          mat.emissiveIntensity = 0.8
+          this.activeFaultMaterials.push(mat)
         } else if (isSelectedDetail) {
           mat.color.setHex(0x38bdf8)
           mat.emissive.setHex(0x0284c7)
@@ -817,6 +937,12 @@ export class RobotScene {
   setDisassembly(visuals: DisassemblyVisuals) {
     this.disassembly = visuals
     this.applyAppearance()
+  }
+
+  setArGuidance(guidance: ArSceneGuidance | null) {
+    this.arGuidance = guidance
+    this.applyAppearance()
+    this.updateArGuidance()
   }
 
   setSelected(id: ComponentId, detailName: string | null = null) {
@@ -1029,6 +1155,7 @@ export class RobotScene {
     this.partGroups.clear()
     this.detailGroups.clear()
     this.activeBoltMaterials = []
+    this.activeFaultMaterials = []
     this.jointRigs = []
     this.allParts = []
     this.clearMeasurement(false)

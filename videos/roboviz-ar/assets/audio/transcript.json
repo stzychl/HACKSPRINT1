@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "w0",
+    "text": "This",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "robot",
+    "start": 0.32,
+    "end": 0.72
+  },
+  {
+    "id": "w2",
+    "text": "just",
+    "start": 0.72,
+    "end": 0.96
+  },
+  {
+    "id": "w3",
+    "text": "stopped.",
+    "start": 0.96,
+    "end": 1.76
+  },
+  {
+    "id": "w4",
+    "text": "Production",
+    "start": 1.76,
+    "end": 2.32
+  },
+  {
+    "id": "w5",
+    "text": "is",
+    "start": 2.32,
+    "end": 2.48
+  },
+  {
+    "id": "w6",
+    "text": "losing",
+    "start": 2.48,
+    "end": 2.96
+  },
+  {
+    "id": "w7",
+    "text": "money",
+    "start": 2.96,
+    "end": 3.28
+  },
+  {
+    "id": "w8",
+    "text": "every",
+    "start": 3.28,
+    "end": 3.6
+  },
+  {
+    "id": "w9",
+    "text": "minute,",
+    "start": 3.6,
+    "end": 4.16
+  },
+  {
+    "id": "w10",
+    "text": "and",
+    "start": 4.16,
+    "end": 4.4
+  },
+  {
+    "id": "w11",
+    "text": "the",
+    "start": 4.4,
+    "end": 4.56
+  },
+  {
+    "id": "w12",
+    "text": "fix",
+    "start": 4.56,
+    "end": 4.96
+  },
+  {
+    "id": "w13",
+    "text": "is",
+    "start": 4.96,
+    "end": 5.12
+  },
+  {
+    "id": "w14",
+    "text": "hiding",
+    "start": 5.12,
+    "end": 5.52
+  },
+  {
+    "id": "w15",
+    "text": "behind",
+    "start": 5.52,
+    "end": 5.76
+  },
+  {
+    "id": "w16",
+    "text": "a",
+    "start": 5.76,
+    "end": 5.84
+  },
+  {
+    "id": "w17",
+    "text": "steel",
+    "start": 5.84,
+    "end": 6.32
+  },
+  {
+    "id": "w18",
+    "text": "wall",
+    "start": 6.32,
+    "end": 6.72
+  },
+  {
+    "id": "w19",
+    "text": "and",
+    "start": 6.72,
+    "end": 6.96
+  },
+  {
+    "id": "w20",
+    "text": "500",
+    "start": 6.96,
+    "end": 7.6
+  },
+  {
+    "id": "w21",
+    "text": "pages",
+    "start": 7.6,
+    "end": 8
+  },
+  {
+    "id": "w22",
+    "text": "of",
+    "start": 8,
+    "end": 8.16
+  },
+  {
+    "id": "w23",
+    "text": "PDF.",
+    "start": 8.16,
+    "end": 9.52
+  },
+  {
+    "id": "w24",
+    "text": "What",
+    "start": 9.52,
+    "end": 9.92
+  },
+  {
+    "id": "w25",
+    "text": "if",
+    "start": 9.92,
+    "end": 10.08
+  },
+  {
+    "id": "w26",
+    "text": "you",
+    "start": 10.08,
+    "end": 10.24
+  },
+  {
+    "id": "w27",
+    "text": "could",
+    "start": 10.24,
+    "end": 10.4
+  },
+  {
+    "id": "w28",
+    "text": "see",
+    "start": 10.4,
+    "end": 10.64
+  },
+  {
+    "id": "w29",
+    "text": "inside",
+    "start": 10.64,
+    "end": 11.04
+  },
+  {
+    "id": "w30",
+    "text": "it?",
+    "start": 11.04,
+    "end": 11.44
+  },
+  {
+    "id": "w31",
+    "text": "Now",
+    "start": 11.44,
+    "end": 11.76
+  },
+  {
+    "id": "w32",
+    "text": "you",
+    "start": 11.76,
+    "end": 12.08
+  },
+  {
+    "id": "w33",
+    "text": "can.",
+    "start": 12.08,
+    "end": 12.64
+  },
+  {
+    "id": "w34",
+    "text": "This",
+    "start": 12.64,
+    "end": 12.8
+  },
+  {
+    "id": "w35",
+    "text": "is",
+    "start": 12.8,
+    "end": 12.96
+  },
+  {
+    "id": "w36",
+    "text": "Roboviz",
+    "start": 12.96,
+    "end": 13.84
+  },
+  {
+    "id": "w37",
+    "text": "AR,",
+    "start": 14,
+    "end": 14.88
+  },
+  {
+    "id": "w38",
+    "text": "a",
+    "start": 14.88,
+    "end": 15.04
+  },
+  {
+    "id": "w39",
+    "text": "real",
+    "start": 15.04,
+    "end": 15.2
+  },
+  {
+    "id": "w40",
+    "text": "scale",
+    "start": 15.44,
+    "end": 15.84
+  },
+  {
+    "id": "w41",
+    "text": "ABB",
+    "start": 15.84,
+    "end": 16.4
+  },
+  {
+    "id": "w42",
+    "text": "IRB",
+    "start": 16.48,
+    "end": 17.12
+  },
+  {
+    "id": "w43",
+    "text": "2600",
+    "start": 17.12,
+    "end": 18
+  },
+  {
+    "id": "w44",
+    "text": "with",
+    "start": 18.08,
+    "end": 18.4
+  },
+  {
+    "id": "w45",
+    "text": "150",
+    "start": 18.4,
+    "end": 19.44
+  },
+  {
+    "id": "w46",
+    "text": "internal",
+    "start": 19.44,
+    "end": 19.92
+  },
+  {
+    "id": "w47",
+    "text": "parts",
+    "start": 19.92,
+    "end": 20.32
+  },
+  {
+    "id": "w48",
+    "text": "mapped",
+    "start": 20.32,
+    "end": 20.88
+  },
+  {
+    "id": "w49",
+    "text": "from",
+    "start": 20.88,
+    "end": 21.04
+  },
+  {
+    "id": "w50",
+    "text": "the",
+    "start": 21.04,
+    "end": 21.2
+  },
+  {
+    "id": "w51",
+    "text": "manual.",
+    "start": 21.2,
+    "end": 22.16
+  },
+  {
+    "id": "w52",
+    "text": "Gears,",
+    "start": 22.16,
+    "end": 23.04
+  },
+  {
+    "id": "w53",
+    "text": "bearings,",
+    "start": 23.04,
+    "end": 23.76
+  },
+  {
+    "id": "w54",
+    "text": "o-rings,",
+    "start": 23.76,
+    "end": 24.56
+  },
+  {
+    "id": "w55",
+    "text": "copper",
+    "start": 24.56,
+    "end": 24.88
+  },
+  {
+    "id": "w56",
+    "text": "windings.",
+    "start": 24.88,
+    "end": 25.68
+  },
+  {
+    "id": "w57",
+    "text": "Every",
+    "start": 25.68,
+    "end": 26
+  },
+  {
+    "id": "w58",
+    "text": "joint",
+    "start": 26,
+    "end": 26.48
+  },
+  {
+    "id": "w59",
+    "text": "moves",
+    "start": 26.48,
+    "end": 26.72
+  },
+  {
+    "id": "w60",
+    "text": "on",
+    "start": 26.72,
+    "end": 26.88
+  },
+  {
+    "id": "w61",
+    "text": "its",
+    "start": 26.88,
+    "end": 27.04
+  },
+  {
+    "id": "w62",
+    "text": "true",
+    "start": 27.04,
+    "end": 27.36
+  },
+  {
+    "id": "w63",
+    "text": "axis.",
+    "start": 27.36,
+    "end": 28.16
+  },
+  {
+    "id": "w64",
+    "text": "Click",
+    "start": 28.16,
+    "end": 28.64
+  },
+  {
+    "id": "w65",
+    "text": "any",
+    "start": 28.64,
+    "end": 28.96
+  },
+  {
+    "id": "w66",
+    "text": "part,",
+    "start": 28.96,
+    "end": 29.28
+  },
+  {
+    "id": "w67",
+    "text": "and",
+    "start": 29.28,
+    "end": 29.52
+  },
+  {
+    "id": "w68",
+    "text": "the",
+    "start": 29.52,
+    "end": 29.6
+  },
+  {
+    "id": "w69",
+    "text": "camera",
+    "start": 29.6,
+    "end": 30
+  },
+  {
+    "id": "w70",
+    "text": "flies",
+    "start": 30,
+    "end": 30.4
+  },
+  {
+    "id": "w71",
+    "text": "straight",
+    "start": 30.4,
+    "end": 30.72
+  },
+  {
+    "id": "w72",
+    "text": "to",
+    "start": 30.72,
+    "end": 30.88
+  },
+  {
+    "id": "w73",
+    "text": "it,",
+    "start": 30.88,
+    "end": 31.28
+  },
+  {
+    "id": "w74",
+    "text": "with",
+    "start": 31.28,
+    "end": 31.52
+  },
+  {
+    "id": "w75",
+    "text": "fastener",
+    "start": 31.52,
+    "end": 32
+  },
+  {
+    "id": "w76",
+    "text": "specs,",
+    "start": 32.16,
+    "end": 32.64
+  },
+  {
+    "id": "w77",
+    "text": "material,",
+    "start": 32.64,
+    "end": 33.2
+  },
+  {
+    "id": "w78",
+    "text": "and",
+    "start": 33.2,
+    "end": 33.36
+  },
+  {
+    "id": "w79",
+    "text": "manual",
+    "start": 33.36,
+    "end": 33.84
+  },
+  {
+    "id": "w80",
+    "text": "notes.",
+    "start": 33.84,
+    "end": 34.56
+  },
+  {
+    "id": "w81",
+    "text": "All",
+    "start": 34.56,
+    "end": 34.88
+  },
+  {
+    "id": "w82",
+    "text": "in",
+    "start": 34.88,
+    "end": 35.04
+  },
+  {
+    "id": "w83",
+    "text": "a",
+    "start": 35.04,
+    "end": 35.2
+  },
+  {
+    "id": "w84",
+    "text": "browser",
+    "start": 35.2,
+    "end": 35.84
+  },
+  {
+    "id": "w85",
+    "text": "tab.",
+    "start": 35.84,
+    "end": 36.56
+  },
+  {
+    "id": "w86",
+    "text": "Here's",
+    "start": 36.56,
+    "end": 37.04
+  },
+  {
+    "id": "w87",
+    "text": "the",
+    "start": 37.04,
+    "end": 37.2
+  },
+  {
+    "id": "w88",
+    "text": "scenario.",
+    "start": 37.2,
+    "end": 38.08
+  },
+  {
+    "id": "w89",
+    "text": "The",
+    "start": 38.08,
+    "end": 38.24
+  },
+  {
+    "id": "w90",
+    "text": "wrist",
+    "start": 38.24,
+    "end": 38.64
+  },
+  {
+    "id": "w91",
+    "text": "is",
+    "start": 38.64,
+    "end": 38.8
+  },
+  {
+    "id": "w92",
+    "text": "grinding",
+    "start": 38.8,
+    "end": 39.28
+  },
+  {
+    "id": "w93",
+    "text": "and",
+    "start": 39.28,
+    "end": 39.44
+  },
+  {
+    "id": "w94",
+    "text": "leaking",
+    "start": 39.44,
+    "end": 40
+  },
+  {
+    "id": "w95",
+    "text": "oil.",
+    "start": 40,
+    "end": 40.48
+  },
+  {
+    "id": "w96",
+    "text": "Before",
+    "start": 40.48,
+    "end": 40.8
+  },
+  {
+    "id": "w97",
+    "text": "you",
+    "start": 40.8,
+    "end": 40.96
+  },
+  {
+    "id": "w98",
+    "text": "touch",
+    "start": 40.96,
+    "end": 41.12
+  },
+  {
+    "id": "w99",
+    "text": "a",
+    "start": 41.12,
+    "end": 41.28
+  },
+  {
+    "id": "w100",
+    "text": "wrench,",
+    "start": 41.28,
+    "end": 41.84
+  },
+  {
+    "id": "w101",
+    "text": "the",
+    "start": 41.84,
+    "end": 42.08
+  },
+  {
+    "id": "w102",
+    "text": "app",
+    "start": 42.08,
+    "end": 42.4
+  },
+  {
+    "id": "w103",
+    "text": "makes",
+    "start": 42.4,
+    "end": 42.64
+  },
+  {
+    "id": "w104",
+    "text": "you",
+    "start": 42.64,
+    "end": 42.8
+  },
+  {
+    "id": "w105",
+    "text": "prove",
+    "start": 42.8,
+    "end": 43.12
+  },
+  {
+    "id": "w106",
+    "text": "the",
+    "start": 43.12,
+    "end": 43.28
+  },
+  {
+    "id": "w107",
+    "text": "root",
+    "start": 43.28,
+    "end": 43.68
+  },
+  {
+    "id": "w108",
+    "text": "cause.",
+    "start": 43.68,
+    "end": 44.48
+  },
+  {
+    "id": "w109",
+    "text": "Now",
+    "start": 44.48,
+    "end": 44.72
+  },
+  {
+    "id": "w110",
+    "text": "watch",
+    "start": 44.8,
+    "end": 45.12
+  },
+  {
+    "id": "w111",
+    "text": "the",
+    "start": 45.12,
+    "end": 45.28
+  },
+  {
+    "id": "w112",
+    "text": "bolts.",
+    "start": 45.28,
+    "end": 45.92
+  },
+  {
+    "id": "w113",
+    "text": "One",
+    "start": 45.92,
+    "end": 46.24
+  },
+  {
+    "id": "w114",
+    "text": "pulses",
+    "start": 46.24,
+    "end": 46.88
+  },
+  {
+    "id": "w115",
+    "text": "amber.",
+    "start": 46.88,
+    "end": 47.52
+  },
+  {
+    "id": "w116",
+    "text": "Loosen",
+    "start": 47.52,
+    "end": 48
+  },
+  {
+    "id": "w117",
+    "text": "it,",
+    "start": 48,
+    "end": 48.24
+  },
+  {
+    "id": "w118",
+    "text": "and",
+    "start": 48.24,
+    "end": 48.4
+  },
+  {
+    "id": "w119",
+    "text": "it",
+    "start": 48.4,
+    "end": 48.56
+  },
+  {
+    "id": "w120",
+    "text": "vanishes",
+    "start": 48.56,
+    "end": 49.12
+  },
+  {
+    "id": "w121",
+    "text": "in",
+    "start": 49.12,
+    "end": 49.28
+  },
+  {
+    "id": "w122",
+    "text": "3D.",
+    "start": 49.28,
+    "end": 50.24
+  },
+  {
+    "id": "w123",
+    "text": "Next",
+    "start": 50.24,
+    "end": 50.64
+  },
+  {
+    "id": "w124",
+    "text": "one,",
+    "start": 50.64,
+    "end": 51.04
+  },
+  {
+    "id": "w125",
+    "text": "in",
+    "start": 51.04,
+    "end": 51.28
+  },
+  {
+    "id": "w126",
+    "text": "cross-pattern",
+    "start": 51.28,
+    "end": 52
+  },
+  {
+    "id": "w127",
+    "text": "order.",
+    "start": 52.16,
+    "end": 52.72
+  },
+  {
+    "id": "w128",
+    "text": "And",
+    "start": 52.72,
+    "end": 52.96
+  },
+  {
+    "id": "w129",
+    "text": "behind",
+    "start": 52.96,
+    "end": 53.28
+  },
+  {
+    "id": "w130",
+    "text": "them,",
+    "start": 53.28,
+    "end": 53.68
+  },
+  {
+    "id": "w131",
+    "text": "the",
+    "start": 53.68,
+    "end": 53.92
+  },
+  {
+    "id": "w132",
+    "text": "worn",
+    "start": 53.92,
+    "end": 54.4
+  },
+  {
+    "id": "w133",
+    "text": "washers.",
+    "start": 54.4,
+    "end": 55.12
+  },
+  {
+    "id": "w134",
+    "text": "The",
+    "start": 55.31,
+    "end": 55.47
+  },
+  {
+    "id": "w135",
+    "text": "failed",
+    "start": 55.47,
+    "end": 55.95
+  },
+  {
+    "id": "w136",
+    "text": "O",
+    "start": 55.95,
+    "end": 56.19
+  },
+  {
+    "id": "w137",
+    "text": "ring,",
+    "start": 56.35,
+    "end": 56.91
+  },
+  {
+    "id": "w138",
+    "text": "the",
+    "start": 56.91,
+    "end": 57.07
+  },
+  {
+    "id": "w139",
+    "text": "bearing",
+    "start": 57.07,
+    "end": 57.63
+  },
+  {
+    "id": "w140",
+    "text": "that",
+    "start": 57.63,
+    "end": 57.79
+  },
+  {
+    "id": "w141",
+    "text": "caused",
+    "start": 57.79,
+    "end": 58.19
+  },
+  {
+    "id": "w142",
+    "text": "it",
+    "start": 58.19,
+    "end": 58.35
+  },
+  {
+    "id": "w143",
+    "text": "all.",
+    "start": 58.35,
+    "end": 58.83
+  },
+  {
+    "id": "w144",
+    "text": "You're",
+    "start": 58.83,
+    "end": 59.07
+  },
+  {
+    "id": "w145",
+    "text": "not",
+    "start": 59.07,
+    "end": 59.23
+  },
+  {
+    "id": "w146",
+    "text": "reading",
+    "start": 59.23,
+    "end": 59.55
+  },
+  {
+    "id": "w147",
+    "text": "a",
+    "start": 59.55,
+    "end": 59.71
+  },
+  {
+    "id": "w148",
+    "text": "manual,",
+    "start": 59.71,
+    "end": 60.19
+  },
+  {
+    "id": "w149",
+    "text": "you're",
+    "start": 60.19,
+    "end": 60.43
+  },
+  {
+    "id": "w150",
+    "text": "doing",
+    "start": 60.43,
+    "end": 60.75
+  },
+  {
+    "id": "w151",
+    "text": "the",
+    "start": 60.75,
+    "end": 60.91
+  },
+  {
+    "id": "w152",
+    "text": "repair.",
+    "start": 60.91,
+    "end": 61.71
+  },
+  {
+    "id": "w153",
+    "text": "One",
+    "start": 61.71,
+    "end": 62.03
+  },
+  {
+    "id": "w154",
+    "text": "screw",
+    "start": 62.03,
+    "end": 62.43
+  },
+  {
+    "id": "w155",
+    "text": "at",
+    "start": 62.43,
+    "end": 62.59
+  },
+  {
+    "id": "w156",
+    "text": "a",
+    "start": 62.59,
+    "end": 62.75
+  },
+  {
+    "id": "w157",
+    "text": "time.",
+    "start": 62.75,
+    "end": 63.23
+  },
+  {
+    "id": "w158",
+    "text": "Then",
+    "start": 63.23,
+    "end": 63.55
+  },
+  {
+    "id": "w159",
+    "text": "take",
+    "start": 63.55,
+    "end": 63.79
+  },
+  {
+    "id": "w160",
+    "text": "it",
+    "start": 63.79,
+    "end": 63.95
+  },
+  {
+    "id": "w161",
+    "text": "into",
+    "start": 63.95,
+    "end": 64.19
+  },
+  {
+    "id": "w162",
+    "text": "the",
+    "start": 64.19,
+    "end": 64.27
+  },
+  {
+    "id": "w163",
+    "text": "real",
+    "start": 64.27,
+    "end": 64.43
+  },
+  {
+    "id": "w164",
+    "text": "world.",
+    "start": 64.59,
+    "end": 65.31
+  },
+  {
+    "id": "w165",
+    "text": "AR",
+    "start": 65.31,
+    "end": 65.71
+  },
+  {
+    "id": "w166",
+    "text": "camera",
+    "start": 65.79,
+    "end": 66.19
+  },
+  {
+    "id": "w167",
+    "text": "overlays",
+    "start": 66.19,
+    "end": 66.75
+  },
+  {
+    "id": "w168",
+    "text": "the",
+    "start": 66.75,
+    "end": 66.83
+  },
+  {
+    "id": "w169",
+    "text": "model",
+    "start": 66.83,
+    "end": 67.07
+  },
+  {
+    "id": "w170",
+    "text": "on",
+    "start": 67.15,
+    "end": 67.31
+  },
+  {
+    "id": "w171",
+    "text": "your",
+    "start": 67.31,
+    "end": 67.47
+  },
+  {
+    "id": "w172",
+    "text": "live",
+    "start": 67.47,
+    "end": 67.87
+  },
+  {
+    "id": "w173",
+    "text": "feed",
+    "start": 67.87,
+    "end": 68.27
+  },
+  {
+    "id": "w174",
+    "text": "to",
+    "start": 68.35,
+    "end": 68.51
+  },
+  {
+    "id": "w175",
+    "text": "verify",
+    "start": 68.51,
+    "end": 69.07
+  },
+  {
+    "id": "w176",
+    "text": "the",
+    "start": 69.07,
+    "end": 69.23
+  },
+  {
+    "id": "w177",
+    "text": "repair.",
+    "start": 69.23,
+    "end": 69.95
+  },
+  {
+    "id": "w178",
+    "text": "Measure",
+    "start": 70.19,
+    "end": 70.67
+  },
+  {
+    "id": "w179",
+    "text": "gives",
+    "start": 70.67,
+    "end": 70.99
+  },
+  {
+    "id": "w180",
+    "text": "true",
+    "start": 70.99,
+    "end": 71.31
+  },
+  {
+    "id": "w181",
+    "text": "distances.",
+    "start": 71.31,
+    "end": 72.11
+  },
+  {
+    "id": "w182",
+    "text": "And",
+    "start": 72.11,
+    "end": 72.35
+  },
+  {
+    "id": "w183",
+    "text": "VR",
+    "start": 72.35,
+    "end": 72.75
+  },
+  {
+    "id": "w184",
+    "text": "View",
+    "start": 72.83,
+    "end": 73.23
+  },
+  {
+    "id": "w185",
+    "text": "puts",
+    "start": 73.23,
+    "end": 73.47
+  },
+  {
+    "id": "w186",
+    "text": "you",
+    "start": 73.47,
+    "end": 73.63
+  },
+  {
+    "id": "w187",
+    "text": "inside",
+    "start": 73.63,
+    "end": 73.87
+  },
+  {
+    "id": "w188",
+    "text": "the",
+    "start": 73.87,
+    "end": 74.03
+  },
+  {
+    "id": "w189",
+    "text": "cell",
+    "start": 74.03,
+    "end": 74.35
+  },
+  {
+    "id": "w190",
+    "text": "at",
+    "start": 74.35,
+    "end": 74.51
+  },
+  {
+    "id": "w191",
+    "text": "one",
+    "start": 74.51,
+    "end": 74.67
+  },
+  {
+    "id": "w192",
+    "text": "to",
+    "start": 74.75,
+    "end": 74.83
+  },
+  {
+    "id": "w193",
+    "text": "one",
+    "start": 74.99,
+    "end": 75.15
+  },
+  {
+    "id": "w194",
+    "text": "scale.",
+    "start": 75.31,
+    "end": 75.95
+  },
+  {
+    "id": "w195",
+    "text": "One",
+    "start": 75.95,
+    "end": 76.27
+  },
+  {
+    "id": "w196",
+    "text": "browser",
+    "start": 76.27,
+    "end": 76.83
+  },
+  {
+    "id": "w197",
+    "text": "tab,",
+    "start": 76.83,
+    "end": 77.39
+  },
+  {
+    "id": "w198",
+    "text": "no",
+    "start": 77.39,
+    "end": 77.63
+  },
+  {
+    "id": "w199",
+    "text": "back",
+    "start": 77.63,
+    "end": 77.79
+  },
+  {
+    "id": "w200",
+    "text": "end,",
+    "start": 77.95,
+    "end": 78.51
+  },
+  {
+    "id": "w201",
+    "text": "no",
+    "start": 78.51,
+    "end": 78.75
+  },
+  {
+    "id": "w202",
+    "text": "downtime",
+    "start": 78.75,
+    "end": 79.55
+  },
+  {
+    "id": "w203",
+    "text": "guessing.",
+    "start": 79.55,
+    "end": 80.43
+  },
+  {
+    "id": "w204",
+    "text": "Technicians",
+    "start": 80.43,
+    "end": 81.15
+  },
+  {
+    "id": "w205",
+    "text": "who",
+    "start": 81.15,
+    "end": 81.23
+  },
+  {
+    "id": "w206",
+    "text": "learn",
+    "start": 81.31,
+    "end": 81.63
+  },
+  {
+    "id": "w207",
+    "text": "the",
+    "start": 81.63,
+    "end": 81.71
+  },
+  {
+    "id": "w208",
+    "text": "machine",
+    "start": 81.71,
+    "end": 82.11
+  },
+  {
+    "id": "w209",
+    "text": "from",
+    "start": 82.11,
+    "end": 82.27
+  },
+  {
+    "id": "w210",
+    "text": "the",
+    "start": 82.27,
+    "end": 82.35
+  },
+  {
+    "id": "w211",
+    "text": "inside",
+    "start": 82.35,
+    "end": 82.67
+  },
+  {
+    "id": "w212",
+    "text": "out.",
+    "start": 82.83,
+    "end": 83.47
+  },
+  {
+    "id": "w213",
+    "text": "This",
+    "start": 83.47,
+    "end": 83.71
+  },
+  {
+    "id": "w214",
+    "text": "is",
+    "start": 83.71,
+    "end": 83.87
+  },
+  {
+    "id": "w215",
+    "text": "Roboviz",
+    "start": 83.87,
+    "end": 84.83
+  },
+  {
+    "id": "w216",
+    "text": "AR.",
+    "start": 84.99,
+    "end": 85.79
+  },
+  {
+    "id": "w217",
+    "text": "Thank",
+    "start": 85.79,
+    "end": 86.19
+  },
+  {
+    "id": "w218",
+    "text": "you.",
+    "start": 86.19,
+    "end": 86.59
+  }
+]
